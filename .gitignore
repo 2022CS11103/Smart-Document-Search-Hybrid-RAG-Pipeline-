@@ -1,0 +1,17 @@
+# Environment
+.env
+venv/
+__pycache__/
+*.pyc
+
+# Data (don't push large PDFs/vector data to GitHub)
+data/sample_docs/*
+!data/sample_docs/.gitkeep
+qdrant_storage/
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

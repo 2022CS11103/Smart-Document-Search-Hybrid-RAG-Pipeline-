@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Document Search — Hybrid RAG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">Smart Document Search</span>
+    <span class="brand-tag">hybrid retrieval, cited answers</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- LEFT: intake desk -->
+  <section class="desk" aria-label="Upload documents">
+    <h2 class="desk-title">01 — Bring your documents</h2>
+    <p class="desk-sub">Drop in PDFs. Each one gets indexed for keyword and meaning-based search, so answers can point back to the exact page they came from.</p>
+
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose PDF files">
+      <svg class="dropzone-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 16V4M12 4L7 9M12 4L17 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 16V18C4 19.1046 4.89543 20 6 20H18C19.1046 20 20 19.1046 20 18V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p><strong>Drop PDFs</strong> or click to browse</p>
+      <input id="fileInput" type="file" accept="application/pdf" multiple hidden>
+    </div>
+
+    <ul id="fileList" class="file-list" aria-live="polite"></ul>
+
+    <button id="processBtn" class="btn btn-primary" disabled>Process documents</button>
+
+    <p id="statusLine" class="status-line" aria-live="polite">No documents indexed yet.</p>
+
+    <div id="keyWarning" class="key-warning" hidden>
+      ⚠ Server has no GROQ_API_KEY set — answers won't generate until one is configured.
+    </div>
+  </section>
+
+  <!-- RIGHT: reading room -->
+  <section class="room" aria-label="Ask questions">
+    <div id="log" class="log">
+      <div class="empty-state">
+        <h2 class="desk-title">02 — Ask what you need</h2>
+        <p>Once your documents are indexed, ask a question here. Every answer arrives with a strip of source tabs below it — click one to see exactly what backed the claim.</p>
+      </div>
+    </div>
+
+    <form id="askForm" class="ask-bar">
+      <input id="questionInput" type="text" placeholder="Ask something about your documents…" autocomplete="off" disabled>
+      <button type="submit" class="btn btn-teal" id="askBtn" disabled>Ask</button>
+    </form>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
